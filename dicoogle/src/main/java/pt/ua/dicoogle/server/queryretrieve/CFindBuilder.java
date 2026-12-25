@@ -55,6 +55,10 @@ public class CFindBuilder {
 
 
     public CFindBuilder(DicomObject key, DicomObject rsp) throws CFindNotSupportedException {
+        this(key, rsp, new Date());
+    }
+
+    CFindBuilder(DicomObject key, DicomObject rsp, Date today) throws CFindNotSupportedException {
 
         // if (!setRoot(rsp))
         // throw new CFindNotSupportedException() ;
@@ -150,11 +154,9 @@ public class CFindBuilder {
 
                                 String s;
                                 Format formatter;
-                                Date date2 = new Date();
-
                                 // 01/09/02
-                                formatter = new SimpleDateFormat("YYYYMMdd");
-                                s = formatter.format(date2);
+                                formatter = new SimpleDateFormat("yyyyMMdd");
+                                s = formatter.format(today);
 
                                 query = query + append + tag.getAlias() + ":[" + date[0] + " TO " + s + "]";
                             }
